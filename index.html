@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Link bio Apink Saprilido Jaya.">
+    <meta property="og:title" content="apink | Link">
+    <meta property="og:description" content="Link bio Apink Saprilido Jaya.">
+    <meta property="og:image" content="pp-apink.webp">
+    <meta property="og:url" content="https://link.apink.web.id">
+    <title>Apink | Link</title>
+    <link rel="icon" type="image/png" href="favicon3.png">
+	<link rel="apple-touch-icon" href="favicon3.png">
+    
+    
+    <style>
+        /* Pengaturan Dasar */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            /* Mengunci layar utama agar tidak ada efek bounce Safari */
+            overflow: hidden; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* Canvas Background - Ditarik skalanya jadi 1.3 agar luber ke luar layar (Anti Potongan Hitam) */
+        #motionCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw; 
+            height: 100vh; 
+            z-index: 0;
+            filter: blur(35px); 
+            transform: scale(1.3); 
+        }
+
+        /* Pembungkus area aman untuk mencegah nabrak */
+        .scroll-area {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 10;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            /* Menyembunyikan garis scrollbar agar tetap elegan */
+            scrollbar-width: none; 
+        }
+        .scroll-area::-webkit-scrollbar { display: none; }
+
+        /* Container Konten Utama */
+        .container {
+            width: 100%;
+            max-width: 300px; /* panjang button */
+            margin: 0 auto;
+            padding: 3dvh 20px 2dvh 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            /* Membiarkan konten bernapas. Jika layar pendek, dia akan memanjang ke bawah dengan aman */
+            min-height: 100dvh; 
+        }
+
+        /* Pembungkus Profil & Tombol */
+        .content-wrapper {
+            flex: 1; /* mendorong footer ke bawah */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Foto Profil */
+        .profile-img {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+            margin: 0 auto 12px auto;
+        }
+
+        /* Nama / Username */
+        .profile-name {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        /* Container Tombol */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* Tombol Liquid / Glassmorphism iOS */
+        .ios-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            padding: 14px 18px;
+            border-radius: 16px;
+            
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .ios-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .ios-button:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer Kecil */
+        .footer {
+            margin-top: 25px; /* Jarak aman dari tombol paling bawah */
+            padding-bottom: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        /* --- PENYESUAIAN KHUSUS LAYAR PENDEK (iPad Landscape / HP Mini) --- */
+        @media (max-height: 750px) {
+            .profile-img { width: 75px; height: 75px; margin-bottom: 8px; }
+            .profile-name { font-size: 17px; margin-bottom: 15px; }
+            .links-wrapper { gap: 10px; }
+            .ios-button { padding: 12px 15px; font-size: 13.5px; border-radius: 14px; }
+            .footer { margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="motionCanvas"></canvas>
+
+    <div class="scroll-area">
+        <div class="container">
+            <div class="content-wrapper">
+                <img src="pp-apink.webp" alt="Apink" class="profile-img">
+                <h1 class="profile-name">@apink.ok</h1>
+
+                <div class="links-wrapper">
+                    <a href="https://apink.web.id" class="ios-button" target="_blank">Portfolio Saya</a>
+                    <a href="https://depogarasi.web.id" class="ios-button" target="_blank">Coating Store</a>
+                    <a href="https://aify.web.id" class="ios-button" target="_blank">Free AI Tools</a>
+                    <a href="https://lynk.id/apink.ok" class="ios-button" target="_blank">Lynk.id</a>
+                    <a href="https://wa.me/6281908775817" class="ios-button">Hubungi Saya</a>
+
+                    <a href="#" class="ios-button" onclick="shareBio(event)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 12l-7-7v4C7 10 4 15 3 20c2.5-3.5 6-5.1 11-5.1V19l7-7z"/>
+                        </svg>Share This Bio
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer">
+                Made with Gemini | &copy; Copyright 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('motionCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let time = 0;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const blobs = [
+            { color: '#8E2DE2', radius: 0.4, x: 0, y: 0, speed: 0.0003, offset: 0 },
+            { color: '#FF007F', radius: 0.35, x: 0, y: 0, speed: 0.0004, offset: 2 },
+            { color: '#4A00E0', radius: 0.45, x: 0, y: 0, speed: 0.00035, offset: 4 }
+        ];
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 1)';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.globalCompositeOperation = 'screen';
+            ctx.globalAlpha = 0.5; 
+
+            blobs.forEach(blob => {
+                const cx = width / 2 + Math.cos(time * blob.speed + blob.offset) * (width * 0.25);
+                const cy = height / 2 + Math.sin(time * blob.speed * 1.2 + blob.offset) * (height * 0.25);
+                const r = Math.max(width, height) * blob.radius;
+
+                const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                gradient.addColorStop(0, blob.color);
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.globalCompositeOperation = 'source-over';
+            time += 16; 
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+
+        function shareBio(event) {
+            event.preventDefault(); 
+            const shareData = {
+                title: '@apink.ok | Links',
+                text: 'Lihat semua tautan dari @apink.ok',
+                url: window.location.href 
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch((error) => console.log('Gagal membagikan:', error));
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Tautan bio berhasil disalin ke clipboard!');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
